@@ -1,0 +1,447 @@
+
+Discarded input sections
+
+ .group         0x00000000        0x8 init/main.o
+ .group         0x00000000        0x8 kernel/console.o
+ .group         0x00000000        0x8 kernel/console.o
+ .group         0x00000000        0x8 kernel/console.o
+ .group         0x00000000        0x8 kernel/desc.o
+ .group         0x00000000        0x8 kernel/desc.o
+ .group         0x00000000        0x8 kernel/desc.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/desc.o
+ .group         0x00000000        0x8 kernel/exit.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/exit.o
+ .group         0x00000000        0x8 kernel/keyboard.o
+ .text.__x86.get_pc_thunk.ax
+                0x00000000        0x4 kernel/keyboard.o
+ .group         0x00000000        0x8 kernel/panic.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/panic.o
+ .group         0x00000000        0x8 kernel/printk.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/printk.o
+ .group         0x00000000        0x8 kernel/sched.o
+ .group         0x00000000        0x8 kernel/sched.o
+ .group         0x00000000        0x8 kernel/sched.o
+ .text.__x86.get_pc_thunk.ax
+                0x00000000        0x4 kernel/sched.o
+ .text.__x86.get_pc_thunk.dx
+                0x00000000        0x4 kernel/sched.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/sched.o
+ .group         0x00000000        0x8 kernel/traps.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/traps.o
+ .group         0x00000000        0x8 kernel/tty_io.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 kernel/tty_io.o
+ .group         0x00000000        0x8 kernel/vsprintf.o
+ .group         0x00000000        0x8 kernel/vsprintf.o
+ .text.__x86.get_pc_thunk.ax
+                0x00000000        0x4 kernel/vsprintf.o
+ .text.__x86.get_pc_thunk.si
+                0x00000000        0x4 kernel/vsprintf.o
+ .group         0x00000000        0x8 mm/memory.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 mm/memory.o
+ .group         0x00000000        0x8 fs/vfs.o
+ .group         0x00000000        0x8 fs/vfs.o
+ .group         0x00000000        0x8 fs/vfs.o
+ .text.__x86.get_pc_thunk.ax
+                0x00000000        0x4 fs/vfs.o
+ .text.__x86.get_pc_thunk.dx
+                0x00000000        0x4 fs/vfs.o
+ .text.__x86.get_pc_thunk.si
+                0x00000000        0x4 fs/vfs.o
+ .group         0x00000000        0x8 tools/shell.o
+ .group         0x00000000        0x8 tools/shell.o
+ .text.__x86.get_pc_thunk.bx
+                0x00000000        0x4 tools/shell.o
+ .text.__x86.get_pc_thunk.di
+                0x00000000        0x4 tools/shell.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+                0x00100000                        . = 0x100000
+
+.text           0x00100000     0x2c1c
+ *(.multiboot)
+ .multiboot     0x00100000        0xc boot/boot.o
+                0x00100000                mboot
+ *(.text)
+ *fill*         0x0010000c        0x4 
+ .text          0x00100010       0x3d boot/boot.o
+                0x00100010                _start
+                0x00100028                gdt_load
+                0x00100045                idt_load
+ *fill*         0x0010004d        0x3 
+ .text          0x00100050       0x39 init/main.o
+ .text          0x00100089        0x0 lib/string.o
+ *fill*         0x00100089        0x7 
+ .text          0x00100090      0x2d6 kernel/asm.o
+                0x00100090                divide_error
+                0x001000b4                debug
+                0x001000d8                nmi
+                0x001000fc                int3
+                0x00100120                overflow
+                0x00100144                bounds
+                0x00100168                invalid_op
+                0x0010018c                device_not_available
+                0x001001b0                double_fault
+                0x001001d2                coprocessor_segment_overrun
+                0x001001f6                invalid_TSS
+                0x00100218                segment_not_present
+                0x0010023a                stack_segment
+                0x0010025c                general_protection
+                0x0010027e                page_fault
+                0x001002a0                coprocessor_error
+                0x001002c4                reserved
+                0x001002e8                ignore_intr
+                0x0010030a                timer_intr
+                0x00100338                kbd_intr
+ *fill*         0x00100366        0xa 
+ .text          0x00100370      0x309 kernel/console.o
+                0x00100370                gotoxy
+                0x001003d0                clrscr
+                0x00100450                puts
+                0x00100660                cons_init
+ *fill*         0x00100679        0x7 
+ .text          0x00100680      0x197 kernel/desc.o
+                0x00100680                intr_gate
+                0x001006d0                prot_init
+                0x001007f0                do_ignore_intr
+ *fill*         0x00100817        0x9 
+ .text          0x00100820       0x20 kernel/exit.o
+                0x00100820                exit
+ .text          0x00100840      0x1ab kernel/keyboard.o
+                0x00100840                toascii
+ *fill*         0x001009eb        0x5 
+ .text          0x001009f0      0x145 kernel/mktime.o
+                0x001009f0                kernel_mktime
+ *fill*         0x00100b35        0xb 
+ .text          0x00100b40       0x24 kernel/panic.o
+                0x00100b40                panic
+ *fill*         0x00100b64        0xc 
+ .text          0x00100b70       0x39 kernel/printk.o
+                0x00100b70                printk
+ *fill*         0x00100ba9        0x7 
+ .text          0x00100bb0       0xdc kernel/sched.o
+                0x00100bb0                do_timer
+                0x00100be0                timer_wait
+                0x00100c20                sched_init
+ *fill*         0x00100c8c        0x4 
+ .text          0x00100c90      0x3d0 kernel/traps.o
+                0x00100c90                trap_init
+                0x00100df0                do_divide_error
+                0x00100e10                do_debug
+                0x00100e30                do_nmi
+                0x00100e50                do_int3
+                0x00100e70                do_overflow
+                0x00100e90                do_bounds
+                0x00100eb0                do_invalid_op
+                0x00100ed0                do_device_not_available
+                0x00100ef0                do_double_fault
+                0x00100f10                do_coprocessor_segment_overrun
+                0x00100f30                do_invalid_TSS
+                0x00100f50                do_segment_not_present
+                0x00100f70                do_stack_segment
+                0x00100f90                do_general_protection
+                0x00100fb0                do_page_fault
+                0x00100fe0                do_coprocessor_error
+                0x00101000                do_alignment_check
+                0x00101020                do_machine_check
+                0x00101040                do_reserved
+ .text          0x00101060      0x19a kernel/tty_io.o
+                0x00101060                do_kbd_intr
+                0x001011a0                kbd_init
+                0x001011d0                tty_init
+ *fill*         0x001011fa        0x6 
+ .text          0x00101200      0x8a8 kernel/vsprintf.o
+                0x00101550                vsprintf
+ *fill*         0x00101aa8        0x8 
+ .text          0x00101ab0       0xb2 mm/memory.o
+                0x00101ab0                setup_paging
+                0x00101b40                get_memory_info
+ *fill*         0x00101b62        0xe 
+ .text          0x00101b70       0x20 mm/page.o
+                0x00101b70                load_page_directory
+                0x00101b7e                enable_paging
+ .text          0x00101b90      0x2a0 fs/vfs.o
+                0x00101b90                fs_init
+                0x00101be0                fs_find
+                0x00101c50                fs_create
+                0x00101d20                fs_delete
+                0x00101d50                fs_write
+                0x00101db0                fs_read
+                0x00101e00                fs_list
+ .text          0x00101e30      0xdec tools/shell.o
+                0x00102100                prompt
+                0x00102120                shell
+                0x00102140                proccmd
+
+.iplt           0x00102c1c        0x0
+ .iplt          0x00102c1c        0x0 boot/boot.o
+
+.text.startup   0x00102c20       0x96
+ .text.startup  0x00102c20       0x96 init/main.o
+                0x00102c20                main
+
+.text.__x86.get_pc_thunk.bx
+                0x00102cb6        0x4
+ .text.__x86.get_pc_thunk.bx
+                0x00102cb6        0x4 init/main.o
+                0x00102cb6                __x86.get_pc_thunk.bx
+
+.text.__x86.get_pc_thunk.ax
+                0x00102cba        0x4
+ .text.__x86.get_pc_thunk.ax
+                0x00102cba        0x4 kernel/console.o
+                0x00102cba                __x86.get_pc_thunk.ax
+
+.text.__x86.get_pc_thunk.cx
+                0x00102cbe        0x4
+ .text.__x86.get_pc_thunk.cx
+                0x00102cbe        0x4 kernel/console.o
+                0x00102cbe                __x86.get_pc_thunk.cx
+
+.text.__x86.get_pc_thunk.si
+                0x00102cc2        0x4
+ .text.__x86.get_pc_thunk.si
+                0x00102cc2        0x4 kernel/console.o
+                0x00102cc2                __x86.get_pc_thunk.si
+
+.text.__x86.get_pc_thunk.dx
+                0x00102cc6        0x4
+ .text.__x86.get_pc_thunk.dx
+                0x00102cc6        0x4 kernel/desc.o
+                0x00102cc6                __x86.get_pc_thunk.dx
+
+.text.__x86.get_pc_thunk.di
+                0x00102cca        0x4
+ .text.__x86.get_pc_thunk.di
+                0x00102cca        0x4 kernel/desc.o
+                0x00102cca                __x86.get_pc_thunk.di
+
+.rodata         0x00103000      0x2d0
+ *(.rodata)
+ .rodata        0x00103000      0x1b8 kernel/keyboard.o
+ .rodata        0x001031b8       0xc8 kernel/vsprintf.o
+ .rodata        0x00103280       0x50 tools/shell.o
+
+.rodata.str1.1  0x001032d0      0x531
+ .rodata.str1.1
+                0x001032d0      0x531 init/main.o
+                                 0x31 (size before relaxing)
+ .rodata.str1.1
+                0x00103801        0xf kernel/desc.o
+ .rodata.str1.1
+                0x00103801       0x16 kernel/exit.o
+ .rodata.str1.1
+                0x00103801       0x13 kernel/panic.o
+ .rodata.str1.1
+                0x00103801      0x16e kernel/traps.o
+ .rodata.str1.1
+                0x00103801        0xf kernel/tty_io.o
+ .rodata.str1.1
+                0x00103801      0x362 tools/shell.o
+
+.rodata.str1.4  0x00103804      0x378
+ .rodata.str1.4
+                0x00103804      0x378 init/main.o
+                                 0x41 (size before relaxing)
+ .rodata.str1.4
+                0x00103b7c       0x4d kernel/vsprintf.o
+ .rodata.str1.4
+                0x00103b7c      0x2e4 tools/shell.o
+
+.eh_frame       0x00103b7c      0xeac
+ .eh_frame      0x00103b7c       0x90 init/main.o
+ .eh_frame      0x00103c0c       0xd8 kernel/console.o
+                                 0xf0 (size before relaxing)
+ .eh_frame      0x00103ce4       0x94 kernel/desc.o
+                                 0xc0 (size before relaxing)
+ .eh_frame      0x00103d78       0x20 kernel/exit.o
+                                 0x4c (size before relaxing)
+ .eh_frame      0x00103d98       0x2c kernel/keyboard.o
+                                 0x58 (size before relaxing)
+ .eh_frame      0x00103dc4       0x40 kernel/mktime.o
+                                 0x58 (size before relaxing)
+ .eh_frame      0x00103e04       0x24 kernel/panic.o
+                                 0x50 (size before relaxing)
+ .eh_frame      0x00103e28       0x3c kernel/printk.o
+                                 0x68 (size before relaxing)
+ .eh_frame      0x00103e64       0x64 kernel/sched.o
+                                 0xb8 (size before relaxing)
+ .eh_frame      0x00103ec8      0x3c0 kernel/traps.o
+                                0x3ec (size before relaxing)
+ .eh_frame      0x00104288       0xc0 kernel/tty_io.o
+                                 0xec (size before relaxing)
+ .eh_frame      0x00104348       0xc0 kernel/vsprintf.o
+                                0x100 (size before relaxing)
+ .eh_frame      0x00104408       0x44 mm/memory.o
+                                 0x70 (size before relaxing)
+ .eh_frame      0x0010444c      0x148 fs/vfs.o
+                                0x19c (size before relaxing)
+ .eh_frame      0x00104594      0x494 tools/shell.o
+                                0x4d4 (size before relaxing)
+
+.rodata.cst2    0x00104a28        0x2
+ .rodata.cst2   0x00104a28        0x2 kernel/desc.o
+
+.data           0x00105000        0x4
+ *(.data)
+ .data          0x00105000        0x0 init/main.o
+ .data          0x00105000        0x0 lib/string.o
+ .data          0x00105000        0x0 kernel/console.o
+ .data          0x00105000        0x0 kernel/desc.o
+ .data          0x00105000        0x0 kernel/exit.o
+ .data          0x00105000        0x0 kernel/keyboard.o
+ .data          0x00105000        0x0 kernel/mktime.o
+ .data          0x00105000        0x0 kernel/panic.o
+ .data          0x00105000        0x0 kernel/printk.o
+ .data          0x00105000        0x4 kernel/sched.o
+                0x00105000                interval
+ .data          0x00105004        0x0 kernel/traps.o
+ .data          0x00105004        0x0 kernel/tty_io.o
+ .data          0x00105004        0x0 kernel/vsprintf.o
+ .data          0x00105004        0x0 mm/memory.o
+ .data          0x00105004        0x0 fs/vfs.o
+ .data          0x00105004        0x0 tools/shell.o
+
+.got            0x00105004       0x44
+ .got           0x00105004       0x44 boot/boot.o
+
+.got.plt        0x00105048        0xc
+ .got.plt       0x00105048        0xc boot/boot.o
+                0x00105048                _GLOBAL_OFFSET_TABLE_
+
+.igot.plt       0x00105054        0x0
+ .igot.plt      0x00105054        0x0 boot/boot.o
+
+.bss            0x00106000    0x142c0
+ *(COMMON)
+ *(.bss)
+ .bss           0x00106000      0x400 init/main.o
+ .bss           0x00106400        0x0 lib/string.o
+ .bss           0x00106400       0x10 kernel/console.o
+                0x00106400                csr_y
+                0x00106404                csr_x
+                0x00106408                pos
+ *fill*         0x00106410       0x10 
+ .bss           0x00106420      0x840 kernel/desc.o
+                0x00106420                idtp
+                0x00106440                idt
+                0x00106c40                gdtp
+                0x00106c48                gdt
+ .bss           0x00106c60        0x0 kernel/exit.o
+ .bss           0x00106c60        0x3 kernel/keyboard.o
+ .bss           0x00106c63        0x0 kernel/mktime.o
+ .bss           0x00106c63        0x0 kernel/panic.o
+ *fill*         0x00106c63       0x1d 
+ .bss           0x00106c80      0x400 kernel/printk.o
+ .bss           0x00107080        0x8 kernel/sched.o
+                0x00107080                jiffies
+ .bss           0x00107088        0x0 kernel/traps.o
+ *fill*         0x00107088       0x18 
+ .bss           0x001070a0      0x120 kernel/tty_io.o
+                0x001070a0                inbfr
+                0x001070c0                bfr
+ .bss           0x001071c0        0x0 kernel/vsprintf.o
+ *fill*         0x001071c0      0xe40 
+ .bss           0x00108000     0x2000 mm/memory.o
+                0x00108000                page_table
+                0x00109000                page_directory
+ .bss           0x0010a000    0x102c0 fs/vfs.o
+                0x0010a000                file_table
+ .bss           0x0011a2c0        0x0 tools/shell.o
+ *(.bootstrap_stack)
+LOAD boot/boot.o
+LOAD init/main.o
+LOAD lib/string.o
+LOAD kernel/asm.o
+LOAD kernel/console.o
+LOAD kernel/desc.o
+LOAD kernel/exit.o
+LOAD kernel/keyboard.o
+LOAD kernel/mktime.o
+LOAD kernel/panic.o
+LOAD kernel/printk.o
+LOAD kernel/sched.o
+LOAD kernel/traps.o
+LOAD kernel/tty_io.o
+LOAD kernel/vsprintf.o
+LOAD mm/memory.o
+LOAD mm/page.o
+LOAD fs/vfs.o
+LOAD tools/shell.o
+OUTPUT(minios.bin elf32-i386)
+
+.bootstrap_stack,
+                0x0011a2c0     0x4000
+ .bootstrap_stack,
+                0x0011a2c0     0x4000 boot/boot.o
+
+.rel.dyn        0x0011e2c0        0x0
+ .rel.got       0x0011e2c0        0x0 boot/boot.o
+ .rel.iplt      0x0011e2c0        0x0 boot/boot.o
+
+.comment        0x00000000       0x2b
+ .comment       0x00000000       0x2b init/main.o
+                                 0x2c (size before relaxing)
+ .comment       0x0000002b       0x2c lib/string.o
+ .comment       0x0000002b       0x2c kernel/console.o
+ .comment       0x0000002b       0x2c kernel/desc.o
+ .comment       0x0000002b       0x2c kernel/exit.o
+ .comment       0x0000002b       0x2c kernel/keyboard.o
+ .comment       0x0000002b       0x2c kernel/mktime.o
+ .comment       0x0000002b       0x2c kernel/panic.o
+ .comment       0x0000002b       0x2c kernel/printk.o
+ .comment       0x0000002b       0x2c kernel/sched.o
+ .comment       0x0000002b       0x2c kernel/traps.o
+ .comment       0x0000002b       0x2c kernel/tty_io.o
+ .comment       0x0000002b       0x2c kernel/vsprintf.o
+ .comment       0x0000002b       0x2c mm/memory.o
+ .comment       0x0000002b       0x2c fs/vfs.o
+ .comment       0x0000002b       0x2c tools/shell.o
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 init/main.o
+ .note.GNU-stack
+                0x00000000        0x0 lib/string.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/console.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/desc.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/exit.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/keyboard.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/mktime.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/panic.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/printk.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/sched.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/traps.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/tty_io.o
+ .note.GNU-stack
+                0x00000000        0x0 kernel/vsprintf.o
+ .note.GNU-stack
+                0x00000000        0x0 mm/memory.o
+ .note.GNU-stack
+                0x00000000        0x0 fs/vfs.o
+ .note.GNU-stack
+                0x00000000        0x0 tools/shell.o
